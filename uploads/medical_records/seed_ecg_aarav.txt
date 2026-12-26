@@ -1,0 +1,14 @@
+HEART & VASCULAR INSTITUTE - 12-LEAD ECG SUMMARY
+================================================
+Patient: Aarav Mehta (ID: MC-PAT-0001)
+Attending Specialist: Dr. Priya Sharma (Cardiology)
+
+Findings:
+- Rhythm: Normal Sinus Rhythm
+- Heart Rate: 72 bpm
+- PR Interval: 156 ms
+- QRS Duration: 88 ms
+- QTc Interval: 410 ms
+- Axis: Normal
+
+Summary: Routine annual cardiac screening recorded in HealthCard.

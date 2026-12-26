@@ -1,0 +1,9 @@
+.vercel/
+.env*
+target/
+test_sms_inbox/
+/db.properties
+*.log
+*.class
+*.war
+uploads/medical_records/rx_*

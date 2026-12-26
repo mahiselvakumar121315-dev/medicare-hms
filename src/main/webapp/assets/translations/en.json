@@ -1,0 +1,77 @@
+{
+  "nav": {
+    "overview": "Overview",
+    "dashboard": "Dashboard",
+    "calendar": "Smart Calendar",
+    "care_modules": "Care Modules",
+    "meditrack": "MediTrack",
+    "docslot": "DocSlot",
+    "bloodlink": "BloodLink",
+    "healthcard": "HealthCard",
+    "emergency": "EmergencyConnect",
+    "account": "Account",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "login": {
+    "tagline": "Your Health, Our Priority.",
+    "hero_title_1": "Smart Healthcare.",
+    "hero_title_2": "Better Living.",
+    "card_title": "Login",
+    "card_accent": "Access",
+    "subtitle": "Step into a smarter healthcare experience",
+    "identifier": "Email Address / Username",
+    "password": "Password",
+    "remember_me": "Remember Me",
+    "forgot_password": "Forgot Password?",
+    "submit": "Login",
+    "new_user": "New User?",
+    "register_here": "Register Here"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome",
+    "appointments": "Appointments",
+    "medicines": "Medicines",
+    "health_records": "Health Records",
+    "upcoming_appointments": "Upcoming Appointments",
+    "todays_medicines": "Today's Medicine Schedule",
+    "blood_group": "Blood Group",
+    "voice_assistant": "Voice Assistant"
+  },
+  "modules": {
+    "meditrack_sub": "Smart Medicine Management & Refill Alerts",
+    "docslot_sub": "Doctor Booking, Tokens, Live Queue & Encrypted Video",
+    "bloodlink_sub": "Blood Donor Calendar, Consent Matching & Requests",
+    "healthcard_sub": "MediCare One-ID, Prescriptions & Protected Records",
+    "emergency_sub": "24x7 Nearby Trauma Hospitals & Emergency Contacts"
+  },
+  "status": {
+    "CONFIRMED": "Confirmed",
+    "PENDING": "Pending",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled",
+    "WAITING": "Waiting",
+    "AVAILABLE": "Available",
+    "UNAVAILABLE": "Unavailable",
+    "PAUSED": "Paused",
+    "TEMPORARILY_UNAVAILABLE": "Temporarily Unavailable",
+    "CONTACT_ALLOWED": "Contact Consent Granted",
+    "FULFILLED": "Fulfilled",
+    "EXPIRED": "Expired"
+  },
+  "safety": {
+    "medical_disclaimer": "Original doctor-approved clinical text and prescriptions are preserved verbatim; automated translation is never used to alter dosage or diagnosis."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "confirm": "Confirm",
+    "close": "Close",
+    "search": "Search",
+    "language": "Language"
+  }
+}

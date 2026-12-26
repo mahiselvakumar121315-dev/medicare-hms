@@ -1,0 +1,18 @@
+MEDICARE DIAGNOSTICS LAB - CLINICAL REPORT
+==========================================
+Patient: Aarav Mehta (ID: MC-PAT-0001)
+Category: Laboratory Report (CBC & Lipid Panel)
+Laboratory: MediCare Diagnostics Lab
+
+Complete Blood Count (CBC):
+- Hemoglobin: 14.8 g/dL (Ref: 13.5 - 17.5)
+- WBC Count: 6,400 /uL (Ref: 4,500 - 11,000)
+- Platelets: 245,000 /uL (Ref: 150,000 - 450,000)
+
+Lipid Profile:
+- Total Cholesterol: 174 mg/dL (Desirable < 200)
+- LDL Cholesterol: 96 mg/dL (Optimal < 100)
+- HDL Cholesterol: 54 mg/dL (Ref > 40)
+- Triglycerides: 118 mg/dL (Normal < 150)
+
+Note: Archival patient record stored in HealthCard. Consult your physician for clinical interpretation.

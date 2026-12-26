@@ -1,0 +1,10 @@
+METROPOLIS CLINICAL LABS - THYROID FUNCTION PANEL
+=================================================
+Patient: Meera Kapoor (ID: MC-PAT-0002)
+
+Results:
+- TSH (3rd Generation): 2.40 mIU/L (Ref: 0.40 - 4.50)
+- Free T4: 1.25 ng/dL (Ref: 0.80 - 1.80)
+- Free T3: 3.10 pg/mL (Ref: 2.30 - 4.20)
+
+Summary: Archived laboratory report for ongoing follow-up.

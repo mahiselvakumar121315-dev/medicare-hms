@@ -1,0 +1,7 @@
+target/
+.git/
+test_sms_inbox/
+*.ps1
+.vercel/
+.env*
+README.md

@@ -1,0 +1,44 @@
+# Build Stage
+FROM maven:3.9-eclipse-temurin-21-alpine AS builder
+WORKDIR /build
+COPY pom.xml .
+COPY src ./src
+RUN mvn -B -q clean package -DskipTests
+
+# Runtime Stage: Embedded Tomcat 10.1 Java 21 + Pre-Seeded MariaDB Fallback
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+
+RUN apk add --no-cache bash mariadb mariadb-client && \
+    mkdir -p /run/mysqld /var/lib/mysql_seed /tmp/uploads/medical_records /tmp/test_sms_inbox
+
+COPY --from=builder /build/target/medicare-hms-1.0.0.jar /app/medicare-hms.jar
+COPY src/main/webapp /app/webapp
+COPY sql /app/sql
+COPY uploads /app/uploads_seed
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+RUN chmod +x /app/docker-entrypoint.sh && \
+    sed -i 's/\r$//' /app/docker-entrypoint.sh
+
+# Pre-initialize fallback demo database during image build for fast cold starts
+RUN mariadb-install-db --user=root --datadir=/var/lib/mysql_seed > /dev/null && \
+    mariadbd --user=root --datadir=/var/lib/mysql_seed --socket=/run/mysqld/mysqld.sock --port=3306 --bind-address=127.0.0.1 & \
+    PID=$! && \
+    for i in $(seq 1 30); do \
+        if mariadb-admin --socket=/run/mysqld/mysqld.sock ping --silent; then break; fi; \
+        sleep 1; \
+    done && \
+    mariadb --socket=/run/mysqld/mysqld.sock < /app/sql/schema.sql && \
+    mariadb --socket=/run/mysqld/mysqld.sock < /app/sql/seed.sql && \
+    mariadb --socket=/run/mysqld/mysqld.sock -e "CREATE USER IF NOT EXISTS 'medicare'@'127.0.0.1' IDENTIFIED BY 'medicare_container_db'; GRANT ALL PRIVILEGES ON medicare_db.* TO 'medicare'@'127.0.0.1'; CREATE USER IF NOT EXISTS 'medicare'@'localhost' IDENTIFIED BY 'medicare_container_db'; GRANT ALL PRIVILEGES ON medicare_db.* TO 'medicare'@'localhost'; FLUSH PRIVILEGES;" && \
+    mariadb-admin --socket=/run/mysqld/mysqld.sock shutdown && \
+    wait $PID
+
+ENV PORT=80 \
+    MEDICARE_PORT=80 \
+    MEDICARE_UPLOAD_DIR=/tmp/uploads/medical_records \
+    MEDICARE_OTP_INBOX=/tmp/test_sms_inbox/last_sms.txt \
+    MEDICARE_TIMEZONE=Asia/Kolkata
+
+EXPOSE 80
+CMD ["/bin/bash", "/app/docker-entrypoint.sh"]

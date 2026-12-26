@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare™ – Integrated Healthcare Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css?v=20261223">
+    <link rel="stylesheet" href="css/splash.css?v=20261223">
+    <link rel="stylesheet" href="css/login.css?v=20261223">
+    <script src="js/theme-manager.js?v=20261226_6"></script>
+</head>
+<body class="login-page">
+    <script>
+        if (location.search.indexOf('replaySplash=1') !== -1 || sessionStorage.getItem('medicare_splash_seen') !== '1') {
+            document.body.classList.add('splash-active');
+        }
+    </script>
+
+    <!-- Cinematic 3D Splash Screen & Letter-by-Letter MediCare Reveal -->
+    <div id="splashScreen" class="splash-screen" aria-label="MediCare Brand Splash">
+        <div class="splash-vignette"></div>
+        <div class="splash-light-trails"></div>
+        <div id="splashParticles" class="splash-particles"></div>
+
+        <div class="splash-stage">
+            <!-- Glass Medical Heart & Animated ECG -->
+            <div id="splashHeart" class="splash-heart-wrap" aria-hidden="true">
+                <svg width="132" height="118" viewBox="0 0 132 118" fill="none">
+                    <defs>
+                        <linearGradient id="spHeartGlass" x1="20" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="rgba(186,230,253,0.45)"/>
+                            <stop offset="45%" stop-color="rgba(14,165,233,0.28)"/>
+                            <stop offset="100%" stop-color="rgba(2,132,199,0.52)"/>
+                        </linearGradient>
+                        <linearGradient id="spHeartRim" x1="16" y1="10" x2="116" y2="108" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#e0f2fe"/>
+                            <stop offset="50%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                        <filter id="spGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#38bdf8" flood-opacity="0.85"/>
+                        </filter>
+                    </defs>
+                    <!-- Orbiting electric-blue ring -->
+                    <ellipse cx="66" cy="60" rx="58" ry="22" transform="rotate(-18 66 60)" stroke="rgba(125,211,252,0.55)" stroke-width="2" fill="none"/>
+                    <!-- Translucent glass heart -->
+                    <path filter="url(#spGlow)" d="M66 104C66 104 18 74 18 39C18 22.8 30.8 11 46 11C55.4 11 62.6 15.8 66 22.5C69.4 15.8 76.6 11 86 11C101.2 11 114 22.8 114 39C114 74 66 104 66 104Z" fill="url(#spHeartGlass)" stroke="url(#spHeartRim)" stroke-width="3"/>
+                    <!-- Specular glass highlight -->
+                    <path d="M35 23C27 27 24 34 24 41" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/>
+                    <!-- White Medical Cross inside top-right -->
+                    <rect x="85" y="27" width="6" height="16" rx="1.6" fill="#ffffff"/>
+                    <rect x="80" y="32" width="16" height="6" rx="1.6" fill="#ffffff"/>
+                    <!-- Animated ECG Heartbeat Line -->
+                    <path class="splash-ecg-path" d="M12 60H41L47 45L54 77L62 32L70 72L76 54L81 60H120" stroke="#e0f2fe" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#spGlow)"/>
+                </svg>
+            </div>
+
+            <!-- Sequential Letter-by-Letter MediCare Reveal -->
+            <div id="splashWordmarkBox" class="splash-wordmark-box">
+                <div id="splashWordmark" class="splash-wordmark" aria-label="MediCare">
+                    <span class="sp-letter sp-medi">M</span><span class="sp-letter sp-medi">e</span><span class="sp-letter sp-medi">d</span><span class="sp-letter sp-medi">i</span><span class="sp-letter sp-care">C</span><span class="sp-letter sp-care">a</span><span class="sp-letter sp-care">r</span><span class="sp-letter sp-care">e</span>
+                </div>
+                <div class="splash-sweep" aria-hidden="true"></div>
+            </div>
+
+            <!-- Cyan ECG Underline & Floor Reflection -->
+            <div id="splashDivider" class="splash-divider-wrap" aria-hidden="true">
+                <svg width="460" height="22" viewBox="0 0 460 22" fill="none">
+                    <defs>
+                        <linearGradient id="divGrad" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="rgba(56,189,248,0)"/>
+                            <stop offset="35%" stop-color="#38bdf8"/>
+                            <stop offset="50%" stop-color="#e0f2fe"/>
+                            <stop offset="65%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0 11H205L213 4L221 19L229 2L237 18L244 8L249 11H460" stroke="url(#divGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div id="splashFloorGlow" class="splash-floor-glow" aria-hidden="true"></div>
+
+            <!-- Tagline Reveal -->
+            <p id="splashTagline" class="splash-tagline">
+                Your Health, Our <span>Priority.</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="login-overlay"></div>
+
+    <div class="login-viewport">
+        <!-- Top Header Bar -->
+        <header class="top-brand-bar">
+            <div class="top-logo-group">
+                <svg class="medicare-heart-logo" width="66" height="60" viewBox="0 0 68 62" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="heartGrad" x1="8" y1="6" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="50%" stop-color="#0284c7"/>
+                            <stop offset="100%" stop-color="#1e3a8a"/>
+                        </linearGradient>
+                        <filter id="heartGlow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0284c7" flood-opacity="0.45"/>
+                        </filter>
+                    </defs>
+                    <path filter="url(#heartGlow)" d="M34 57.5C34 57.5 6 40.6 6 20.5C6 11.4 13.2 4.5 21.8 4.5C27.2 4.5 31.8 7.3 34 11.5C36.2 7.3 40.8 4.5 46.2 4.5C54.8 4.5 62 11.4 62 20.5C62 40.6 34 57.5 34 57.5Z" fill="url(#heartGrad)"/>
+                    <path d="M22 10.5C15.5 11.5 11.5 16.5 11.5 22" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round"/>
+                    <rect x="30" y="17" width="8" height="22" rx="2" fill="#ffffff"/>
+                    <rect x="23" y="24" width="22" height="8" rx="2" fill="#ffffff"/>
+                </svg>
+                <div class="top-wordmark">
+                    <div class="wordmark-row">
+                        <span class="word-medi">Medi</span><span class="word-care">Care</span><sup class="word-tm">TM</sup>
+                    </div>
+                    <div class="wordmark-sub">Integrated Healthcare Management System</div>
+                </div>
+            </div>
+
+            <div class="top-tagline" style="display:flex;align-items:center;gap:14px;">
+                <button type="button" id="loginThemeBtn" class="login-theme-btn mc-theme-toggle" onclick="MediTheme.setMode(MediTheme.resolveEffective(MediTheme.mode)==='DARK'?'LIGHT':'DARK', false)" title="Toggle Theme">
+                    <span class="mc-theme-ico">&#127769;</span> <span class="mc-theme-label">Dark</span>
+                </button>
+                <span class="tagline-script">Your Health, Our Priority</span>
+                <svg class="tagline-pulse" width="96" height="30" viewBox="0 0 96 30" fill="none" aria-hidden="true">
+                    <path d="M2 17H22L27 6L33 25L39 11L44 17H58" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M74 26C74 26 62 18.8 62 11.2C62 7.5 64.9 4.5 68.5 4.5C71 4.5 73 5.9 74 7.8C75 5.9 77 4.5 79.5 4.5C83.1 4.5 86 7.5 86 11.2C86 18.8 74 26 74 26Z" stroke="#bae6fd" stroke-width="2" fill="rgba(56,189,248,0.14)"/>
+                </svg>
+            </div>
+        </header>
+
+        <!-- Main 2-Column Hero & Login Grid -->
+        <main class="login-main-grid">
+            <!-- Left Hero Column -->
+            <section class="hero-left">
+                <h1 class="hero-headline">
+                    <span data-i18n="login.hero_title_1">Smart Healthcare.</span><br>
+                    <span class="hero-headline-cyan" data-i18n="login.hero_title_2">Better Living.</span>
+                </h1>
+                <p class="hero-lead">
+                    Manage your medicines, book appointments,<br>
+                    find blood donors and access your health records &mdash;<br>
+                    all in one place.
+                </p>
+
+                <!-- 4 Frosted Module Cards -->
+                <div class="module-cards-row">
+                    <button type="button" class="module-glass-card" data-focus-login="MediTrack">
+                        <div class="module-icon-wrap">
+                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                                <g transform="rotate(-38 24 24)">
+                                    <rect x="13" y="6" width="22" height="36" rx="11" fill="#ffffff"/>
+                                    <path d="M13 24H35V31C35 37.0751 30.0751 42 24 42C17.9249 42 13 37.0751 13 31V24Z" fill="#0ea5e9"/>
+                                    <path d="M17 13C17 10.5 19.5 9 21 9" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="module-card-title">MediTrack</div>
+                        <div class="module-card-sub">Smart Medicine Management</div>
+                        <span class="module-arrow-circle" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <button type="button" class="module-glass-card" data-focus-login="DocSlot">
+                        <div class="module-icon-wrap">
+                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                                <rect x="7" y="10" width="28" height="28" rx="5" fill="#ffffff"/>
+                                <path d="M7 15C7 12.2386 9.23858 10 12 10H30C32.7614 10 35 12.2386 35 15V19H7V15Z" fill="#38bdf8"/>
+                                <rect x="13" y="6" width="3.5" height="7" rx="1.75" fill="#0284c7"/>
+                                <rect x="25.5" y="6" width="3.5" height="7" rx="1.75" fill="#0284c7"/>
+                                <rect x="12" y="23" width="4" height="3.5" rx="1" fill="#94a3b8"/>
+                                <rect x="18.5" y="23" width="4" height="3.5" rx="1" fill="#94a3b8"/>
+                                <rect x="12" y="29" width="4" height="3.5" rx="1" fill="#94a3b8"/>
+                                <circle cx="33" cy="33" r="9.5" fill="#0f2952" stroke="#ffffff" stroke-width="2"/>
+                                <path d="M33 28.5V33.5L36.2 35.2" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="module-card-title">DocSlot</div>
+                        <div class="module-card-sub">Book Doctor Appointments</div>
+                        <span class="module-arrow-circle" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <button type="button" class="module-glass-card" data-focus-login="BloodLink">
+                        <div class="module-icon-wrap">
+                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                                <defs>
+                                    <linearGradient id="bloodDropG" x1="14" y1="8" x2="32" y2="42" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#f43f5e"/>
+                                        <stop offset="100%" stop-color="#be123c"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M22 6C22 6 10 20.5 10 29.5C10 36.4 15.4 42 22 42C28.6 42 34 36.4 34 29.5C34 20.5 22 6 22 6Z" fill="url(#bloodDropG)"/>
+                                <path d="M15.5 27.5C15.5 31 17.5 34.5 20 35.8" stroke="rgba(255,255,255,0.55)" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle cx="33" cy="31" r="8" fill="#ffffff"/>
+                                <path d="M33 27V35M29 31H37" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="module-card-title">BloodLink</div>
+                        <div class="module-card-sub">Connect with Blood Donors</div>
+                        <span class="module-arrow-circle" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <button type="button" class="module-glass-card" data-focus-login="HealthCard">
+                        <div class="module-icon-wrap">
+                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                                <path d="M7 14C7 11.7909 8.79086 10 11 10H19L23 14H37C39.2091 14 41 15.7909 41 18V35C41 37.2091 39.2091 39 37 39H11C8.79086 39 7 37.2091 7 35V14Z" fill="#7dd3fc"/>
+                                <rect x="12" y="18" width="24" height="17" rx="3" fill="#e0f2fe"/>
+                                <rect x="22" y="21.5" width="4" height="10" rx="1" fill="#0284c7"/>
+                                <rect x="19" y="24.5" width="10" height="4" rx="1" fill="#0284c7"/>
+                            </svg>
+                        </div>
+                        <div class="module-card-title">HealthCard</div>
+                        <div class="module-card-sub">Digital Health Records</div>
+                        <span class="module-arrow-circle" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Bottom Trust Indicators -->
+                <div class="trust-row">
+                    <div class="trust-item">
+                        <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                            <path d="M18 3L6 8V17C6 25.1 11.1 31.8 18 34C24.9 31.8 30 25.1 30 17V8L18 3Z" fill="#0284c7" stroke="#bae6fd" stroke-width="1.8"/>
+                            <path d="M13 18.5L16.5 22L23.5 14.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div>Secure<br>&amp; Reliable</div>
+                    </div>
+                    <div class="trust-divider"></div>
+                    <div class="trust-item">
+                        <svg width="30" height="32" viewBox="0 0 32 36" fill="none">
+                            <path d="M18 2L6 20H16L13 34L27 15H17L18 2Z" fill="#facc15" stroke="#fef08a" stroke-width="1.4" stroke-linejoin="round"/>
+                        </svg>
+                        <div>Fast<br>Access</div>
+                    </div>
+                    <div class="trust-divider"></div>
+                    <div class="trust-item">
+                        <svg width="38" height="32" viewBox="0 0 44 34" fill="none">
+                            <circle cx="12" cy="12" r="4.5" fill="#7dd3fc"/>
+                            <path d="M4 28C4 23.6 7.6 20 12 20C14.5 20 16.7 21.1 18.2 22.9" fill="#7dd3fc"/>
+                            <circle cx="32" cy="12" r="4.5" fill="#7dd3fc"/>
+                            <path d="M40 28C40 23.6 36.4 20 32 20C29.5 20 27.3 21.1 25.8 22.9" fill="#7dd3fc"/>
+                            <circle cx="22" cy="10" r="5.5" fill="#38bdf8"/>
+                            <path d="M12 30C12 24.5 16.5 20 22 20C27.5 20 32 24.5 32 30H12Z" fill="#0ea5e9"/>
+                        </svg>
+                        <div>Healthcare<br>for Everyone</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Frosted Glass Login Access Card -->
+            <section class="login-card-panel" aria-label="Login Access Card">
+                <!-- ECG Divider Emblem -->
+                <div class="card-ecg-top" aria-hidden="true">
+                    <span class="ecg-line"></span>
+                    <svg width="56" height="26" viewBox="0 0 56 26" fill="none">
+                        <path d="M2 14H15L19 4L25 23L31 7L35 14H54" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="ecg-line"></span>
+                </div>
+
+                <h2 class="login-card-title">
+                    <span class="title-navy" data-i18n="login.card_title">Login</span> <span class="title-cyan" data-i18n="login.card_accent">Access</span>
+                </h2>
+                <p class="login-card-subtitle" data-i18n="login.subtitle">Step into a smarter healthcare experience</p>
+
+                <div id="authAlert" class="alert-banner hidden" role="alert"></div>
+
+                <form id="loginForm" novalidate>
+                    <div class="pill-input-group">
+                        <span class="pill-input-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="#0f2952">
+                                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                        </span>
+                        <input type="text" id="loginIdentifier" class="pill-input" data-i18n-placeholder="login.identifier" placeholder="Email Address / Username" autocomplete="username" required>
+                    </div>
+
+                    <div class="pill-input-group">
+                        <span class="pill-input-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="#0f2952">
+                                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                            </svg>
+                        </span>
+                        <input type="password" id="loginPassword" class="pill-input" data-i18n-placeholder="login.password" placeholder="Password" autocomplete="current-password" required>
+                        <button type="button" class="pill-eye-btn" id="toggleLoginPwd" aria-label="Show or hide password">
+                            <svg id="eyeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="login-meta-row">
+                        <label class="remember-wrap">
+                            <input type="checkbox" id="rememberMe">
+                            <span data-i18n="login.remember_me">Remember Me</span>
+                        </label>
+                        <button type="button" class="forgot-link" id="forgotPwdBtn" data-i18n="login.forgot_password">Forgot Password?</button>
+                    </div>
+
+                    <button type="submit" class="btn-login-pill" id="loginSubmitBtn">
+                        <span class="login-btn-circle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                        <span class="login-btn-text" data-i18n="login.submit">Login</span>
+                    </button>
+                </form>
+
+                <div class="or-divider"><span>OR</span></div>
+                <div class="login-as-label">Login as</div>
+
+                <!-- 4 Role Quick-Select Tiles -->
+                <div class="role-tiles-grid">
+                    <button type="button" class="role-tile" data-role="ADMIN" data-user="admin" data-pass="Admin@123">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#0f2952"/>
+                            <circle cx="12" cy="12" r="3" stroke="#ffffff" stroke-width="1.8"/>
+                            <path d="M12 7.5V9M12 15V16.5M7.5 12H9M15 12H16.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                        <span>Admin</span>
+                    </button>
+
+                    <button type="button" class="role-tile" data-role="DOCTOR" data-user="dr.sharma" data-pass="Doctor@123">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="7.5" r="3.5" fill="#0369a1"/>
+                            <path d="M5.5 20.5C5.5 16.9 8.4 14 12 14C15.6 14 18.5 16.9 18.5 20.5" fill="#0284c7"/>
+                            <path d="M9 14.5V17.5C9 19.2 10.3 20.5 12 20.5C13.7 20.5 15 19.2 15 17.5V14.5" stroke="#ffffff" stroke-width="1.6"/>
+                        </svg>
+                        <span>Doctor</span>
+                    </button>
+
+                    <button type="button" class="role-tile" data-role="PATIENT" data-user="aarav" data-pass="Patient@123">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="8" r="3.8" fill="#14b8a6"/>
+                            <path d="M5 20.5C5 16.6 8.1 13.5 12 13.5C15.9 13.5 19 16.6 19 20.5H5Z" fill="#0d9488"/>
+                        </svg>
+                        <span>Patient</span>
+                    </button>
+
+                    <button type="button" class="role-tile" data-role="DONOR" data-user="rohan" data-pass="Donor@123">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2.5C12 2.5 5.5 10.2 5.5 15C5.5 18.6 8.4 21.5 12 21.5C15.6 21.5 18.5 18.6 18.5 15C18.5 10.2 12 2.5 12 2.5Z" fill="#dc2626"/>
+                            <path d="M9 14.5C9 16.5 10.2 18.2 11.5 18.8" stroke="rgba(255,255,255,0.65)" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                        <span>Donor</span>
+                    </button>
+
+                    <button type="button" class="role-tile" data-role="RECEPTIONIST" data-user="receptionist" data-pass="Reception@123">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                            <rect x="4" y="4" width="6" height="6" rx="1" stroke="#0284c7" stroke-width="2"/>
+                            <rect x="14" y="4" width="6" height="6" rx="1" stroke="#0284c7" stroke-width="2"/>
+                            <rect x="4" y="14" width="6" height="6" rx="1" stroke="#0284c7" stroke-width="2"/>
+                            <path d="M14 14h6v6h-6z" fill="#0d9488"/>
+                        </svg>
+                        <span>Reception</span>
+                    </button>
+                </div>
+
+                <div class="register-cta-row">
+                    <span data-i18n="login.new_user">New User?</span>
+                    <button type="button" class="register-link-btn" id="openRegisterBtn">
+                        <span data-i18n="login.register_here">Register Here</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Curved White Footer -->
+        <footer class="login-bottom-bar">
+            <div class="footer-left">
+                <strong>MediCare</strong> &copy; 2025 | Building a Healthier Tomorrow Together &#9825;
+            </div>
+            <div class="footer-right">
+                <span id="dbStatusDot" class="status-dot"></span>
+                <span id="dbStatusText">Checking database...</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Patient / Donor Registration Modal -->
+    <div id="registerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+        <div class="modal-box modal-wide">
+            <div class="modal-header">
+                <div>
+                    <h3 id="regModalTitle">New MediCare Registration</h3>
+                    <p style="font-size:0.82rem;color:var(--text-muted);">Create a Patient or Blood Donor account connected to MySQL</p>
+                </div>
+                <button type="button" class="modal-close" id="closeRegisterModal" aria-label="Close">&times;</button>
+            </div>
+            <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px;">
+                <span style="font-size:0.78rem;color:#64748b;" data-i18n="common.language">Language</span>
+                <select id="regLangSelect" class="mc-lang-select" style="padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.78rem;">
+                    <option value="en">English</option><option value="ta">தமிழ் (Tamil)</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option><option value="ml">മലയാളം (Malayalam)</option>
+                </select>
+            </div>
+            <div id="regAlert" class="alert-banner hidden"></div>
+            <form id="registerForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="regRole">Register As *</label>
+                        <select id="regRole" class="form-control">
+                            <option value="PATIENT">Patient</option>
+                            <option value="DONOR">Blood Donor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="regBloodGroup">Blood Group</label>
+                        <select id="regBloodGroup" class="form-control">
+                            <option value="">Select Group</option>
+                            <option value="O+">O+</option><option value="O-">O-</option>
+                            <option value="A+">A+</option><option value="A-">A-</option>
+                            <option value="B+">B+</option><option value="B-">B-</option>
+                            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="regFullName">Full Name *</label>
+                        <input type="text" id="regFullName" class="form-control" placeholder="Jane Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="regUsername">Username *</label>
+                        <input type="text" id="regUsername" class="form-control" placeholder="janedoe" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="regEmail">Email *</label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="jane@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="regPhone">Phone *</label>
+                        <div style="display:flex;gap:6px;">
+                            <input type="tel" id="regPhone" class="form-control" style="padding-left:14px;" placeholder="+1-555-0199" required>
+                            <button type="button" id="regSendOtpBtn" class="btn-secondary-mini" style="white-space:nowrap;padding:0 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f0f9ff;color:#0369a1;font-weight:700;cursor:pointer;">Verify OTP</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group hidden" id="regOtpGroup">
+                    <label class="form-label" for="regOtp">Mobile Verification OTP (Optional Demo Step)</label>
+                    <input type="text" id="regOtp" class="form-control" style="padding-left:14px;" maxlength="6" placeholder="6-digit OTP from SMS inbox">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="regCity">City</label>
+                        <input type="text" id="regCity" class="form-control" placeholder="Bengaluru">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="regDob">Date of Birth</label>
+                        <input type="date" id="regDob" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="regPassword">Password (min 6 characters) *</label>
+                    <div class="input-wrap">
+                        <input type="password" id="regPassword" class="form-control" style="padding-left:14px;" placeholder="Create a strong password" required>
+                        <button type="button" class="toggle-password" id="toggleRegPwd" aria-label="Show or hide password">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-login-pill" id="regSubmitBtn" style="margin-top:6px;">
+                    <span class="login-btn-text">Create MediCare Account</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="forgotModalTitle">Reset Your Password</h3>
+                <button type="button" class="modal-close" id="closeForgotModal" aria-label="Close">&times;</button>
+            </div>
+            <div id="forgotAlert" class="alert-banner hidden"></div>
+            <form id="forgotStep1Form">
+                <p style="font-size:0.86rem;color:#475569;margin-bottom:14px;">
+                    Enter your registered email or username to generate a 6-digit verification code.
+                </p>
+                <div class="form-group">
+                    <label class="form-label" for="forgotIdentifier">Email or Username</label>
+                    <input type="text" id="forgotIdentifier" class="form-control" placeholder="aarav@medicare.org" required>
+                </div>
+                <button type="submit" class="btn-login-pill"><span class="login-btn-text">Generate Reset Code</span></button>
+            </form>
+            <form id="forgotStep2Form" class="hidden">
+                <div class="form-group">
+                    <label class="form-label" for="resetCode">6-Digit Verification Code</label>
+                    <input type="text" id="resetCode" class="form-control" placeholder="Enter 6-digit code" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="resetNewPwd">New Password</label>
+                    <input type="password" id="resetNewPwd" class="form-control" placeholder="Minimum 6 characters" required>
+                </div>
+                <button type="submit" class="btn-login-pill"><span class="login-btn-text">Update Password</span></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/splash.js?v=20261226_7"></script>
+    <script src="js/login.js?v=20261226_7"></script>
+</body>
+</html>
